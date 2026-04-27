@@ -12,21 +12,19 @@ import Shopping from './components/tabs/Shopping';
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-gray-50 flex flex-col">
+      <div style={{ fontFamily: 'sans-serif', maxWidth: 680, margin: '0 auto', padding: '1rem', color: 'var(--color-text-primary)' }}>
         <Header />
         <TabBar />
-        <main className="flex-1 p-4 max-w-4xl mx-auto w-full">
-          <Routes>
-            <Route path="/" element={<Navigate to="/grocery" replace />} />
-            <Route path="/grocery" element={<Grocery />} />
-            <Route path="/dining" element={<Dining />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/finance" element={<Finance />} />
-            <Route path="/fitness" element={<Fitness />} />
-            <Route path="/travel" element={<Travel />} />
-            <Route path="/shopping" element={<Shopping />} />
-          </Routes>
-        </main>
+        <Routes>
+          <Route path="/" element={<Navigate to="/grocery" replace />} />
+          <Route path="/grocery"  element={<Grocery />}  />
+          <Route path="/dining"   element={<Dining />}   />
+          <Route path="/services" element={<Services />} />
+          <Route path="/finance"  element={<Finance />}  />
+          <Route path="/fitness"  element={<Fitness />}  />
+          <Route path="/travel"   element={<Travel />}   />
+          <Route path="/shopping" element={<Shopping />} />
+        </Routes>
       </div>
     </BrowserRouter>
   );

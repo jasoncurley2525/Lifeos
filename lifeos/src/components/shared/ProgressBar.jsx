@@ -1,19 +1,7 @@
-export default function ProgressBar({ value, max = 100, label, color = 'indigo' }) {
-  const pct = Math.min(100, Math.round((value / max) * 100));
+export default function ProgressBar({ pct, color }) {
   return (
-    <div className="w-full">
-      {label && (
-        <div className="flex justify-between text-xs text-gray-500 mb-1">
-          <span>{label}</span>
-          <span>{pct}%</span>
-        </div>
-      )}
-      <div className="w-full bg-gray-100 rounded-full h-2">
-        <div
-          className={`bg-${color}-500 h-2 rounded-full transition-all duration-500`}
-          style={{ width: `${pct}%` }}
-        />
-      </div>
+    <div style={{ height: 5, background: 'var(--color-background-secondary)', borderRadius: 4, overflow: 'hidden', marginTop: 6 }}>
+      <div style={{ height: '100%', width: `${Math.min(pct, 100)}%`, background: color, borderRadius: 4, transition: 'width 0.4s' }} />
     </div>
   );
 }

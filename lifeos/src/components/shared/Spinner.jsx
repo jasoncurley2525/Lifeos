@@ -1,10 +1,8 @@
-export default function Spinner({ size = 'md' }) {
-  const sizeClass = size === 'sm' ? 'w-4 h-4' : size === 'lg' ? 'w-8 h-8' : 'w-6 h-6';
+export default function Spinner() {
   return (
-    <span
-      className={`inline-block ${sizeClass} border-2 border-current border-t-transparent rounded-full animate-spin`}
-      role="status"
-      aria-label="Loading"
-    />
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '1.5rem 0', color: 'var(--color-text-secondary)', fontSize: 13 }}>
+      <div style={{ width: 18, height: 18, border: '2px solid var(--color-border-tertiary)', borderTopColor: 'var(--color-text-secondary)', borderRadius: '50%', animation: 'spin 0.8s linear infinite', flexShrink: 0 }} />
+      Getting your answer...
+    </div>
   );
 }

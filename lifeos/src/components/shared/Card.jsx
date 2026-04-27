@@ -1,7 +1,6 @@
-export default function Card({ title, children, className = '' }) {
+export default function Card({ children, style = {} }) {
   return (
-    <div className={`bg-white rounded-xl border border-gray-100 shadow-sm p-4 ${className}`}>
-      {title && <h3 className="text-sm font-semibold text-gray-700 mb-3">{title}</h3>}
+    <div style={{ background: 'var(--color-background-primary)', border: '0.5px solid var(--color-border-tertiary)', borderRadius: 14, padding: '14px 16px', marginBottom: 10, ...style }}>
       {children}
     </div>
   );

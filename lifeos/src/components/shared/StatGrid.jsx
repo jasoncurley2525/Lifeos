@@ -1,16 +1,11 @@
 export default function StatGrid({ stats }) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      {stats.map(({ label, value, unit, color = 'indigo' }) => (
-        <div
-          key={label}
-          className={`bg-white rounded-xl border border-gray-100 shadow-sm p-4 text-center`}
-        >
-          <p className={`text-2xl font-bold text-${color}-600`}>
-            {value}
-            {unit && <span className="text-sm font-normal text-gray-400 ml-1">{unit}</span>}
-          </p>
-          <p className="text-xs text-gray-500 mt-1">{label}</p>
+    <div style={{ display: 'grid', gridTemplateColumns: `repeat(${stats.length}, 1fr)`, gap: 10, marginBottom: 20 }}>
+      {stats.map((s, i) => (
+        <div key={i} style={{ background: 'var(--color-background-secondary)', borderRadius: 12, padding: '14px 16px' }}>
+          <div style={{ fontSize: 11, color: 'var(--color-text-secondary)', marginBottom: 6, fontWeight: 500 }}>{s.label}</div>
+          <div style={{ fontSize: 20, fontWeight: 500, color: s.color || 'var(--color-text-primary)' }}>{s.val}</div>
+          {s.sub && <div style={{ fontSize: 11, color: 'var(--color-text-secondary)', marginTop: 2 }}>{s.sub}</div>}
         </div>
       ))}
     </div>
