@@ -1,24 +1,21 @@
 import axios from 'axios';
 
-const ANTHROPIC_API_KEY = import.meta.env.VITE_ANTHROPIC_API_KEY;
-const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
-
 export async function callClaude(prompt) {
-  const response = await axios.post(
-    ANTHROPIC_API_URL,
+  const res = await axios.post(
+    'https://api.anthropic.com/v1/messages',
     {
       model: 'claude-sonnet-4-20250514',
-      max_tokens: 1024,
+      max_tokens: 1000,
       messages: [{ role: 'user', content: prompt }],
     },
     {
       headers: {
-        'x-api-key': ANTHROPIC_API_KEY,
+        'x-api-key': import.meta.env.VITE_ANTHROPIC_API_KEY,
         'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true',
         'content-type': 'application/json',
       },
     }
   );
-
-  return response.data.content[0].text;
+  return res.data.content?.[0]?.text || 'No response';
 }

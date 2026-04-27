@@ -1,6 +1,7 @@
-export default function Spinner({ size = 'medium' }) {
-  const dimensions = size === 'small' ? 'w-4 h-4' : size === 'large' ? 'w-10 h-10' : 'w-6 h-6';
+export default function Spinner() {
   return (
-    <div className={`${dimensions} border-2 border-gray-200 border-t-indigo-600 rounded-full animate-spin`} />
+    <div className="flex justify-center py-8">
+      <div className="w-6 h-6 border-2 border-gray-200 border-t-gray-600 rounded-full animate-spin" />
+    </div>
   );
 }
